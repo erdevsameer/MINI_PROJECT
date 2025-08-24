@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editkaro.in | Portfolio</title>
+  <style>
+    /* ===== BASIC RESET ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+    body { background: #0f0f0f; color: #fff; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      width: 100%; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center;
+      background: #111; position: sticky; top: 0; z-index: 100;
+    }
+    nav h1 { font-size: 24px; color: #ff3c78; font-weight: 700; }
+    nav ul { display: flex; list-style: none; gap: 20px; }
+    nav ul li a { text-decoration: none; color: #fff; transition: 0.3s; }
+    nav ul li a:hover { color: #ff3c78; }
+
+    /* ===== HERO ===== */
+    .hero {
+      height: 80vh; display: flex; justify-content: center; align-items: center; flex-direction: column;
+      text-align: center; background: url('https://images.unsplash.com/photo-1525182008055-f88b95ff7980?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+      position: relative;
+    }
+    .hero::after {
+      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero h2, .hero p { position: relative; z-index: 1; }
+    .hero h2 { font-size: 50px; color: #ff3c78; margin-bottom: 15px; animation: fadeIn 2s ease; }
+    .hero p { font-size: 18px; color: #eee; max-width: 600px; animation: fadeIn 3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== FILTER BUTTONS ===== */
+    .filters { text-align: center; margin: 40px 0 20px; }
+    .filters button {
+      padding: 10px 20px; margin: 5px; border: none; border-radius: 20px;
+      background: #ff3c78; color: #fff; cursor: pointer; transition: 0.3s;
+    }
+    .filters button:hover { background: #ff658c; transform: scale(1.1); }
+
+    /* ===== VIDEO GRID ===== */
+    .portfolio {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px; padding: 20px 50px;
+    }
+    .item {
+      position: relative; overflow: hidden; border-radius: 15px;
+      cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .item video, .item img { width: 100%; border-radius: 15px; display: block; }
+    .item:hover {
+      transform: scale(1.07);
+      box-shadow: 0 10px 25px rgba(255, 60, 120, 0.5);
+    }
+    .item span {
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(0,0,0,0.6); padding: 5px 10px; border-radius: 10px; font-size: 14px;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9); justify-content: center; align-items: center;
+      z-index: 200; flex-direction: column;
+    }
+    .lightbox video {
+      max-width: 90%; max-height: 70%; border-radius: 10px;
+      box-shadow: 0 0 25px rgba(255, 60, 120, 0.7);
+    }
+    .lightbox span {
+      margin-top: 20px; font-size: 18px; color: #ff3c78; cursor: pointer;
+      transition: 0.3s;
+    }
+    .lightbox span:hover { color: #fff; transform: scale(1.1); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { flex-direction: column; gap: 10px; }
+      .hero h2 { font-size: 32px; }
+      .hero p { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <h1>Editkaro.in</h1>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <h2>Creative Video Editing</h2>
+    <p>Showcasing our best work: Short-form, Long-form, Gaming, Ads, Anime, Football edits and more!</p>
+  </section>
+
+  <!-- ===== FILTER BUTTONS ===== -->
+  <div class="filters">
+    <button onclick="filterItems('all')">All</button>
+    <button onclick="filterItems('shorts')">Short-form</button>
+    <button onclick="filterItems('long')">Long-form</button>
+    <button onclick="filterItems('gaming')">Gaming</button>
+    <button onclick="filterItems('ads')">Ads</button>
+    <button onclick="filterItems('anime')">Anime</button>
+  </div>
+
+  <!-- ===== PORTFOLIO GRID ===== -->
+  <section class="portfolio" id="portfolio">
+    <div class="item shorts" onclick="openLightbox('video1.mp4')"><img src="https://picsum.photos/400/250?random=1" alt="Shorts"><span>Short-form</span></div>
+    <div class="item long" onclick="openLightbox('video2.mp4')"><img src="https://picsum.photos/400/250?random=2" alt="Long-form"><span>Long-form</span></div>
+    <div class="item gaming" onclick="openLightbox('video3.mp4')"><img src="https://picsum.photos/400/250?random=3" alt="Gaming"><span>Gaming</span></div>
+    <div class="item ads" onclick="openLightbox('video4.mp4')"><img src="https://picsum.photos/400/250?random=4" alt="Ads"><span>Ads</span></div>
+    <div class="item anime" onclick="openLightbox('video5.mp4')"><img src="https://picsum.photos/400/250?random=5" alt="Anime"><span>Anime</span></div>
+    <div class="item football" onclick="openLightbox('video6.mp4')"><img src="https://picsum.photos/400/250?random=6" alt="Football"><span>Football</span></div>
+  </section>
+
+  <!-- ===== LIGHTBOX POPUP ===== -->
+  <div class="lightbox" id="lightbox">
+    <video id="lightboxVideo" controls autoplay></video>
+    <span onclick="closeLightbox()">❌ Close</span>
+  </div>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" style="text-align:center; padding:50px;">
+    <h2>Contact Us</h2>
+    <p>Email: info@editkaro.in</p>
+  </section>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    function filterItems(category) {
+      let items = document.querySelectorAll('.item');
+      items.forEach(item => {
+        if (category === 'all') {
+          item.style.display = 'block';
+        } else {
+          item.style.display = item.classList.contains(category) ? 'block' : 'none';
+        }
+      });
+    }
+
+    function openLightbox(videoSrc) {
+      document.getElementById('lightbox').style.display = 'flex';
+      document.getElementById('lightboxVideo').src = videoSrc;
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+      document.getElementById('lightboxVideo').pause();
+      document.getElementById('lightboxVideo').src = "";
+    }
+  </script>
+</body>
+</html>
